@@ -47,13 +47,28 @@ Para os ENUMS, podemos implementar o Tipo de plano, Status do Arquivo, Permissã
 * RN 14 -> Permissões de compartilhamento: Leitura e Edição.
 * RN 15 -> 3 senhas erradas bloqueiam o login por 5 min.
 
+# Diagrama UML Incompleto
 
 <img width="2427" height="1691" alt="UML_GerenciadorArquivosMidia" src="https://github.com/user-attachments/assets/fadd9fe9-70a0-477b-816e-e033f1f0b340" />
 
 O diagrama ainda não apresenta as relações. Serão adicionadas posteriormente.
+Link para acesso no drive: 
+* https://drive.google.com/file/d/173l-aesx43NX8LaNAqL_LCJ-iG6I7YyC/view?usp=sharing
 Classes Abstratas - Usuario, Plano, Arquivo.
 Classes Concretas: UsuarioComum, Administrador, RegistroAuditoria, PlanoGratuito, PlanoPago, Pasta, Colecao, Compartilhamento, Documento, Imagem, Video, Audio, Tag, VersaoArquivo.
 Interfaces: Compactavel, Reproduzivel.
 ENUMS: TipoAcao, StatusArquivo, Permissao, StatusCompartilhamento.
 
+
+# Estudos de Caso - Mapeamento de Riscos
+* Situação -> Problema -> impacto -> mitigação.
+
+Risco 01
+O mesmo usuário envia 2 arquivos de 3GB ao mesmo tempo, com 5GB de cota livre -> usuarioComum.consumirCota() verifica a cota disponivel e só depois grava o novo espaço usado. Entre a verificação e gravação, a segunda requisição também passa. -> Usuario ultrapassa o plano, o armazenamento fica além do previsto e a cobrança do limite perde o sentido. -> tornar consumirCota() atômico, com campo de versão com lock otimista, recusando a segunda gravação com cotaExcedidaException.
+
+Risco 02
+Usuário move a pasta "Fotos" para "Fotos/2025/Amazonas". -> pasta.mover() não verifica os descendentes e cria um ciclo na árvore, que gera recursão infinita ao listar árvore e remover cascata. -> stackOverFlowError, a pasta some da raiz e os arquivos ficam intangiveis. -> criar o método pastaAncestralDe(destino), validando antes de mover, lançando pastaCiclicaException. 
+
+Risco 03
+"Relatorio.pdf" foi para a lixeira, depois o usuário criou outro arquivo com o mesmo nome na mesma pasta. -> Tentar rastaurar devolve o arquivo ao local original sem chegar a RN04 nem a existência da pasta. -> dois arquivos com o mesmo nome na mesma pasta, gerando sobrescrita. -> Ao restaurar, revalidar o nome e a pasta. Caso haja conflito, renomear com sufico número ou "Cópia_", registrando na auditoria. Sem solução possível, lançar nomeDuplicadoException.
 
