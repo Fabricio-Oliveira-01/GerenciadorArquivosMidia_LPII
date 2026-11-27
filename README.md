@@ -48,4 +48,12 @@ Para os ENUMS, podemos implementar o Tipo de plano, Status do Arquivo, Permissã
 * RN 15 -> 3 senhas erradas bloqueiam o login por 5 min.
 
 
-Observação: trabalhar ou não com encriptação? Se sim, estudar HASH 256.
+<img width="2427" height="1691" alt="UML_GerenciadorArquivosMidia" src="https://github.com/user-attachments/assets/fadd9fe9-70a0-477b-816e-e033f1f0b340" />
+
+O diagrama ainda não apresenta as relações. Serão adicionadas posteriormente.
+Classes Abstratas - Usuario, Plano, Arquivo.
+Classes Concretas: UsuarioComum, Administrador, RegistroAuditoria, PlanoGratuito, PlanoPago, Pasta, Colecao, Compartilhamento, Documento, Imagem, Video, Audio, Tag, VersaoArquivo.
+Interfaces: Compactavel, Reproduzivel.
+ENUMS: TipoAcao, StatusArquivo, Permissao, StatusCompartilhamento.
+
+
