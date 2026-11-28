@@ -47,11 +47,12 @@ Para os ENUMS, podemos implementar o Tipo de plano, Status do Arquivo, Permissã
 # Diagrama UML completo
 <img width="3916" height="3382" alt="UML_LPII" src="https://github.com/user-attachments/assets/e2d05c1b-b955-4e8b-a6dc-dfebb301017a" />
 
-Como ler o diagrama
-Cardinalidade -> Significado
+_Como ler o diagrama_
+
+`Cardinalidade -> Significado`
 * 0 -> Não é obrigatório.
 * 1 -> Tem que haver obrigatoriamente 1
-* * -> Vários
+* '*' -> Vários
 * 0..1 -> Não é obrigatório, mas tem no máximo 1 instância.
 * 1..1 -> Tem que haver obrigatoriamente 1 instância.
 * 0..* -> Nenhuma ou várias instâncias (lista de objetos).
