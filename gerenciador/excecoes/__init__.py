@@ -1,0 +1,1 @@
+# Lançamento de excecoes de rros, permissoes e validacao.

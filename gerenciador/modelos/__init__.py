@@ -1,0 +1,1 @@
+# Classes abstratas, entidades (paranormais), ENUMS

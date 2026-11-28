@@ -1,0 +1,1 @@
+# Funcoes de utilidades, validacoes

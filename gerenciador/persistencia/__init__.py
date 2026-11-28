@@ -1,0 +1,1 @@
+# Manipular arquivos em Disco e objetos.

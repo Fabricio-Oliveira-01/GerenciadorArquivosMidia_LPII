@@ -1,0 +1,1 @@
+# Usuario: autenticacao, hash e controle de acesso.
