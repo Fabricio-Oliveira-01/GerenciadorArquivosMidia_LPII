@@ -1,8 +1,9 @@
-from gerenciador.modelos.arquivo import Arquivo
 from datetime import datetime
-# importar Plano
+
+from arquivo import Arquivo
+from plano import Plano
+from usuario import Usuario
 # importar StatusArquivo
-# importar Usuario
 
 class Audio(Arquivo):
 

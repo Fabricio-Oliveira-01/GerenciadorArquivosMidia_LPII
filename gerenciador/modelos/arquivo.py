@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from datetime import datetime
-# importar Plano
+
+from plano import Plano
 # importar StatusArquivo
 # importar VersaoArquivo
 # importar Tag

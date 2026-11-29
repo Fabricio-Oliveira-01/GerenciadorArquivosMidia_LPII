@@ -13,7 +13,7 @@ from gerenciador.utils.datas import datetime_para_texto, texto_para_datetime
 
 
 
-class Usuarui(ABC):
+class Usuario(ABC):
     def __init__(self, nome:str, email: str, salt: str, senha: str, *,
         id_: str | None = None):
         self._id = id_ or str(uuid.uuid4())
