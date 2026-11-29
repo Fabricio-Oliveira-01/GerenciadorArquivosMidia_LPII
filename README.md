@@ -1,30 +1,17 @@
 # Gerenciador de Arquivos e de Mídia - Projeto da Linguagem de Programação II
-Gerenciador de Mídia e Arquivos no Geral, obedecendo as exigências pressupostas pelo professor Jerfesson da disciplina de Linguagem de Programação II.
+Disciplina: IMD0040 - Linguagem de Programação II - T04.
+Professor e Orientador do projeto: Jerfesson Gomes Dutra.
+Repositório: 
 
-Segue as Classes estudas que podem ou não a ser aplicadas:
 
-* Classes para o Login
-Usuário - Abstrata _ Vai servir para dados do login e comportamentos
-Usuário Comum
-Administrador
-Plano _ Caso exista
 
-* Classes para os Arquivos
-Arquivo - Abstrata _ Base das mídias, estado Dinâmico
-Documento
-Imagem
-Vídeo
-Áudio
-Pastas
+Grupo 2
 
-* Classes Suplementares
-Rótulos, ou tags
-Compartilhamento
-Coleção, albuns, Playlist talvez
-Versão do Arquivo _ Histórico de atualizações, se não for complexo demais
-
-* ENUNS
-Para os ENUMS, podemos implementar o Tipo de plano, Status do Arquivo, Permissão, Status do compartilhamento.
+Integrante                                Matricula                 
+Fabrício Oliveira de Souza               20240030253
+Gabriel da Silva Soares                  20250028965
+Luis Victor Moreira Lima                 20240013566
+Renan Almeida Bezerril                   20250038380
 
 
 # Regras de Negócio
