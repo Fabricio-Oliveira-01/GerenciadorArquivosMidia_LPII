@@ -5,15 +5,14 @@
 
 Grupo 2
 
-Integrante -> Matricula
+**Integrante -> Matricula**
+**Fabrício Oliveira de Souza** -> 20240030253
 
-Fabrício Oliveira de Souza -> 20240030253
+**Gabriel da Silva Soares** -> 20250028965
 
-Gabriel da Silva Soares -> 20250028965
+**Luis Victor Moreira Lima** -> 20240013566
 
-Luis Victor Moreira Lima -> 20240013566
-
-Renan Almeida Bezerril -> 20250038380
+**Renan Almeida Bezerril** -> 20250038380
 
 # Como Executar
 Adicionar aqui quando for concluido
