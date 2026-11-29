@@ -1,5 +1,7 @@
-from modelos.gerenciador.arquivo import Arquivo
+from gerenciador.modelos.arquivo import Arquivo
 from datetime import datetime
+# importar Plano
+# importar StatusArquivo
 
 class Documento(Arquivo):
 

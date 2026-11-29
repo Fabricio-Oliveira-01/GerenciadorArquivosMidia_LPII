@@ -1,5 +1,9 @@
 from abc import ABC, abstractmethod
 from datetime import datetime
+# importar Plano
+# importar StatusArquivo
+# importar VersaoArquivo
+# importar Tag
 
 class Arquivo(ABC):
     def __init__(self,
