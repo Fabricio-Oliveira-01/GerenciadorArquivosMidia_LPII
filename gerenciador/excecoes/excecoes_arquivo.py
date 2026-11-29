@@ -1,76 +1,51 @@
-from .excecoes_base import ArquivoException, DadoinvalidoException
+
+from .excecoes_base import ArquivoException, DadoInvalidoException
 
 class ArquivoNaoEncontradoException(ArquivoException):
-    def __init__(self, arquivo_id=None):
-        self.arquivo_id = arquivo_id
+    """Arquivo solicitado não foi encontrado."""
 
-        mensagem = "Arquivo nãoo encontrado."
-
-        if arquivo_id is not None:
-            mensagem = f"Arquivo com ID '{arquivo_id}' não encontrado."
-
-        super().__init__(mensagem)
-
-
-class NomeDuplicadoException(DadoinvalidoException):
-    def __init__(self, nome):
-        self.nome = nome
-
-        super().__init__(
-            f"Já existe um arquivo ou pasta com o nome '{nome}' neste local."
-        )
-
-
-class EspacoInsuficienteException(DadoinvalidoException):
-    def __init__(self, espaco_disponivel=None, tamanho_arquivo=None):
+class NomeDuplicadoException(DadoInvalidoException):
+    """Já existe um item com esse nome na pastaa"""
+class EspacoInsuficienteException(ArquivoException):
+    def __init__(self, espaco_disponivel: int, tamanho_arquivo: int):
         self.espaco_disponivel = espaco_disponivel
         self.tamanho_arquivo = tamanho_arquivo
 
-        if espaco_disponivel is None or tamanho_arquivo is None:
-            mensagem = "Espaço de armazenamento insuficiente."
-        else:
-            mensagem = (
-                f"Espaço insuficiente: disponível {espaco_disponivel} bytes; "
-                f"arquivo requer {tamanho_arquivo} bytes."
-            )
-
-        super().__init__(mensagem)
+        super().__init__(
+            f"Espaço insuficiente. Disponível: {espaco_disponivel} bytes. "
+            f"Arquivo: {tamanho_arquivo} bytes."
+        )
 
 
-class ArquivoInvalidoException(DadoinvalidoException):
-    pass
+class ArquivoInvalidoException(DadoInvalidoException):
+    """Arquivo não atende aos requisitos de validação"""
 
 
 class ArquivoSomenteLeituraException(ArquivoException):
-    def __init__(self, nome=None):
-        mensagem = "Este arquivo não pode ser alterado no estado atual."
+    def __init__(self, nome_arquivo: str | None = None):
+        self.nome_arquivo = nome_arquivo
 
-        if nome:
+        mensagem = "Este arquivo está disponível somente para leitura."
+
+        if nome_arquivo:
             mensagem = (
-                f"O arquivo '{nome}' não pode ser alterado no estado atual."
+                f"O arquivo '{nome_arquivo}' está disponível somente para leitura"
             )
 
         super().__init__(mensagem)
 
 
 class PrazoRestauracaoExpiradoException(ArquivoException):
-    pass
+    """Prazo permitido para restaurar o arquivo expirou."""
 
 
 class ArquivoNaoEstaNaLixeiraException(ArquivoException):
-    pass
+    """Arquivo não está na lixeira."""
+
+
 class LimiteVersoesExcedidoException(ArquivoException):
-    def __init__(self, limite=None):
-        self.limite = limite
-
-        mensagem = "O limite de versões permitido foi atingido."
-
-        if limite is not None:
-            mensagem = f"O limite de {limite} versões foi atingido."
-
-        super().__init__(mensagem)
-
+    """Limite de versões permitido pelo plano foi excedido."""
 
 
 class VersaoArquivoNaoEncontradaException(ArquivoException):
-    pass
+    """Versão solicitada não foi encontrada."""
