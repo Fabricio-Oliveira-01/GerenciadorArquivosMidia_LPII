@@ -1,12 +1,13 @@
 # Lançamento de excecoes de rros, permissoes e validacao.
+
 from .excecoes_base import (
     SistemaException,
+    DadoInvalidoException,
     ArquivoException,
     PastaException,
     UsuarioException,
     SegurancaException,
     PersistenciaException,
-    DadoinvalidoException,
 )
 
 from .excecoes_arquivo import (
@@ -24,11 +25,16 @@ from .excecoes_arquivo import (
 from .excecoes_pasta import (
     PastaNaoEncontradaException,
     PastaCiclicaException,
+    PastaNaoVaziaException,
+    ProfundidadeExcedidaException,
 )
 
 from .excecoes_usuario import (
     UsuarioNaoEncontradoException,
     EmailJaCadastradoException,
+    OperacaoAdministrativaInvalidaException,
+    UsuarioSomenteLeituraException,
+    CotaExcedidaException,
 )
 
 from .excecoes_seguranca import (
@@ -36,12 +42,17 @@ from .excecoes_seguranca import (
     CredenciaisInvalidasException,
     UsuarioBloqueadoException,
     UsuarioSuspensoException,
+)
+
+from .excecoes_compartilhamento import (
     CompartilhamentoInvalidoException,
-    LimiteCompartilhamentosException,
+    LimiteCompartilhamentoException,
     CompartilhamentoExpiradoException,
+    TransicaoInvalidaException,
 )
 
 from .excecoes_persistencia import (
     DadosPersistidosInvalidosException,
     FalhaPersistenciaException,
 )
+
