@@ -1,8 +1,9 @@
 from datetime import datetime
 
+from excecoes import DadoInvalidoException
 from arquivo import Arquivo
 from plano import Plano
-# importar StatusArquivo
+from gerenciador.modelos.enums.statusarquivo import StatusArquivo
 
 class Imagem(Arquivo):
 
@@ -29,7 +30,9 @@ class Imagem(Arquivo):
         self._altura = altura
 
     def validar_upload(self, plano: Plano) -> None:
-        pass
-
+        if self._largura > 8000 or self._altura > 8000:
+            raise DadoInvalidoException(
+                "A imagem não pode ultrapassar 8000x8000 pixels."
+            )
     def compactar(self) -> int:
         pass

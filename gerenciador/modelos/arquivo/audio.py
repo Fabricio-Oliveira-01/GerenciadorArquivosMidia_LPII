@@ -1,11 +1,12 @@
 from datetime import datetime
 
+from excecoes import DadoInvalidoException
 from arquivo import Arquivo
 from plano import Plano
 from usuario import Usuario
-# importar StatusArquivo
+from gerenciador.modelos.enums.statusarquivo import StatusArquivo
 
-class Video(Arquivo):
+class Audio(Arquivo):
 
     def __init__(self,
                  id: str,
@@ -19,8 +20,9 @@ class Video(Arquivo):
                  data_exclusao: datetime | None,
                  compactado: bool,
                  duracao_seg: int,
-                 resolucao_altura: int,
-                 taxa_quadros: int):
+                 bitrate_kbps: int,
+                 artista: str,
+                 reproducoes: int):
 
         super().__init__(
             id, nome, caminho_fisico, tamanho_bytes, extensao,
@@ -28,14 +30,15 @@ class Video(Arquivo):
         )
 
         self._duracao_seg = duracao_seg
-        self._resolucao_altura = resolucao_altura
-        self._taxa_quadros = taxa_quadros
+        self._bitrate_kbps = bitrate_kbps
+        self._artista = artista
+        self._reproducoes = reproducoes
 
     def validar_upload(self, plano: Plano) -> None:
-        pass
-
-    def compactar(self) -> int:
-        pass
+        if self._bitrate_kbps < 64:
+            raise DadoInvalidoException(
+                "O áudio deve possuir bitrate mínimo de 64 kbps."
+            )
 
     def reproduzir(self, usuario: Usuario) -> None:
         pass

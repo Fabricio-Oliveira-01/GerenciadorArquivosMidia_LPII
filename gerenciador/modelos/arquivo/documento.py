@@ -1,8 +1,9 @@
 from datetime import datetime
 
+from excecoes import DadoInvalidoException
 from arquivo import Arquivo
 from plano import Plano
-# importar StatusArquivo
+from gerenciador.modelos.enums.statusarquivo import StatusArquivo
 
 class Documento(Arquivo):
 
@@ -29,7 +30,10 @@ class Documento(Arquivo):
         self._formato = formato
 
     def validar_upload(self, plano: Plano) -> None:
-        pass
+        if self._numero_paginas > 300:
+            raise DadoInvalidoException(
+                "O documento não pode ultrapassar 300 páginas."
+            )
 
     def compactar(self) -> int:
         pass

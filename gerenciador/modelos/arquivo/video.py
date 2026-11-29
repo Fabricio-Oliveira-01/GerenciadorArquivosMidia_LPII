@@ -1,11 +1,12 @@
 from datetime import datetime
 
+from excecoes import DadoInvalidoException
 from arquivo import Arquivo
 from plano import Plano
 from usuario import Usuario
-# importar StatusArquivo
+from gerenciador.modelos.enums.statusarquivo import StatusArquivo
 
-class Audio(Arquivo):
+class Video(Arquivo):
 
     def __init__(self,
                  id: str,
@@ -19,9 +20,8 @@ class Audio(Arquivo):
                  data_exclusao: datetime | None,
                  compactado: bool,
                  duracao_seg: int,
-                 bitrate_kbps: int,
-                 artista: str,
-                 reproducoes: int):
+                 resolucao_altura: int,
+                 taxa_quadros: int):
 
         super().__init__(
             id, nome, caminho_fisico, tamanho_bytes, extensao,
@@ -29,11 +29,16 @@ class Audio(Arquivo):
         )
 
         self._duracao_seg = duracao_seg
-        self._bitrate_kbps = bitrate_kbps
-        self._artista = artista
-        self._reproducoes = reproducoes
+        self._resolucao_altura = resolucao_altura
+        self._taxa_quadros = taxa_quadros
 
     def validar_upload(self, plano: Plano) -> None:
+        if self._duracao_seg > plano.duracao_max_video:
+            raise DadoInvalidoException(
+                "A duração do vídeo ultrapassa o limite permitido pelo plano."
+            )
+
+    def compactar(self) -> int:
         pass
 
     def reproduzir(self, usuario: Usuario) -> None:

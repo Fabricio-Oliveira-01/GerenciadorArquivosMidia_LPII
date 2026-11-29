@@ -19,7 +19,7 @@ class UsuarioComum(Usuario):
 
     def __init__(self, nome: str, email: str, salt: str, senha: str, 
                  plano: Plano | None = None, *, id_: str | None = None):
-        super().__init__(nome, email, salt, senha, id = id_)
+        super().__init__(nome, email, salt, senha, id_ = id_)
         self._plano = plano or PlanoGratuito()
         self._espaco_usado = 0
         self._somente_leitura = False
