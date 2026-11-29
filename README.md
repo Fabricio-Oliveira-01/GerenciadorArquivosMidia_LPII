@@ -5,14 +5,12 @@
 
 Grupo 2
 
-**Integrante -> Matricula** <br>
-**Fabrício Oliveira de Souza** -> 20240030253
+**Integrante -> Matricula** 
 
-**Gabriel da Silva Soares** -> 20250028965
-
-**Luis Victor Moreira Lima** -> 20240013566
-
-**Renan Almeida Bezerril** -> 20250038380
+**Fabrício Oliveira de Souza** -> 20240030253 <br>
+**Gabriel da Silva Soares** -> 20250028965 <br>
+**Luis Victor Moreira Lima** -> 20240013566 <br>
+**Renan Almeida Bezerril** -> 20250038380 <br>
 
 # Como Executar
 Adicionar aqui quando for concluido
@@ -63,7 +61,7 @@ _Como ler o diagrama_
 <img width="275" height="183" alt="uml-class-diagram-relationships" src="https://github.com/user-attachments/assets/c1d7fb25-24c1-434f-8af0-6a0ae3458115" />
 
 Link para acesso no drive: <br>
-* https://drive.google.com/file/d/1YlaDWqCxV2_B05aXqWkA6hWqs7HN0Gr7/view?usp=drive_link
+[ https://drive.google.com/file/d/1YlaDWqCxV2_B05aXqWkA6hWqs7HN0Gr7/view?usp=drive_link ]
 
 
 # Estudos de Caso - Mapeamento de Riscos
