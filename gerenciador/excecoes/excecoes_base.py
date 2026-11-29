@@ -1,27 +1,27 @@
 
 class SistemaException(Exception):
-    """Exceção base para erros previstos."""
+    """Classe base de todas as exceções do sistema."""
 
 
-class DadoinvalidoException(SistemaException):
+class DadoInvalidoException(SistemaException):
     """Erro relacionado à validação de dados."""
 
 
 class ArquivoException(SistemaException):
-    """Erro relacionado a arquivos."""
+    """Erros relacionados aos arquivos."""
 
 
 class PastaException(SistemaException):
-    """Erro relacionado a pastas."""
+    """Erros relacionados às pastas."""
 
 
 class UsuarioException(SistemaException):
-    """Erro relacionado a usuários."""
+    """Erros relacionados aos usuários."""
 
 
 class SegurancaException(SistemaException):
-    """Erro relacionado à autenticação e autorização."""
+    """Erros relacionados à segurança e permissões."""
 
 
 class PersistenciaException(SistemaException):
-    """Erro relacionado ao armazenamento de dados."""
+    """Erros relacionados à persistência dos dados."""
