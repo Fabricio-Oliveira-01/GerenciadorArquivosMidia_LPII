@@ -2,7 +2,7 @@
 from .excecoes_base import PersistenciaException
 
 class DadosPersistidosInvalidosException(PersistenciaException):
-    pass
+    """Dados armazenados apresentam formato ou conteúdo inválido."""
 
 class FalhaPersistenciaException(PersistenciaException):
-    pass
+    """Falha ao salvar, consultar ou atualizar dados persistidos."""
