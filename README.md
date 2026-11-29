@@ -5,7 +5,7 @@
 
 Grupo 2
 
-**Integrante -> Matricula**
+**Integrante -> Matricula** <br>
 **Fabrício Oliveira de Souza** -> 20240030253
 
 **Gabriel da Silva Soares** -> 20250028965
@@ -61,7 +61,8 @@ _Como ler o diagrama_
 * 1..* -> Uma ou várias instâncias (lista de objetos).
 * x..y -> Intervalo específico.
 <img width="275" height="183" alt="uml-class-diagram-relationships" src="https://github.com/user-attachments/assets/c1d7fb25-24c1-434f-8af0-6a0ae3458115" />
-Link para acesso no drive: 
+
+Link para acesso no drive: <br>
 * https://drive.google.com/file/d/1YlaDWqCxV2_B05aXqWkA6hWqs7HN0Gr7/view?usp=drive_link
 
 
