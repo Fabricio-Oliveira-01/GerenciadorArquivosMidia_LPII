@@ -3,7 +3,6 @@ from datetime import datetime
 
 from plano import Plano
 from gerenciador.modelos.enums.statusarquivo import StatusArquivo
-from versaoarquivo import VersaoArquivo
 from tag import Tag
 
 class Arquivo(ABC):
@@ -29,8 +28,6 @@ class Arquivo(ABC):
         self._data_criacao = data_criacao
         self._data_exclusao = data_exclusao
         self._compactado = compactado
-
-        self._versoes: list[VersaoArquivo] = []
 
     @abstractmethod
     def validar_upload(self, plano: Plano) -> None:
@@ -58,9 +55,6 @@ class Arquivo(ABC):
         pass
 
     def excluir_definitivamente(self) -> None:
-        pass
-
-    def adicionar_versao(self, novo_tamanho: int) -> VersaoArquivo:
         pass
 
     def adicionar_tag(self, tag: Tag) -> None:
