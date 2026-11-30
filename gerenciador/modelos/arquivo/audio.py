@@ -5,8 +5,9 @@ from arquivo import Arquivo
 from plano import Plano
 from usuario import Usuario
 from gerenciador.modelos.enums.statusarquivo import StatusArquivo
+from reproduzivel import Reproduzivel
 
-class Audio(Arquivo):
+class Audio(Arquivo, Reproduzivel):
 
     def __init__(self,
                  id: str,
@@ -34,6 +35,22 @@ class Audio(Arquivo):
         self._artista = artista
         self._reproducoes = reproducoes
 
+    @property
+    def duracao_seg(self) -> int:
+        return self._duracao_seg
+
+    @property
+    def bitrate_kbps(self) -> int:
+        return self._bitrate_kbps
+
+    @property
+    def artista(self) -> str:
+        return self._artista
+
+    @property
+    def reproducoes(self) -> int:
+        return self._reproducoes
+
     def validar_upload(self, plano: Plano) -> None:
         if self._bitrate_kbps < 64:
             raise DadoInvalidoException(
@@ -41,4 +58,4 @@ class Audio(Arquivo):
             )
 
     def reproduzir(self, usuario: Usuario) -> None:
-        pass
+        self._reproducoes += 1

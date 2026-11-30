@@ -5,8 +5,9 @@ from arquivo import Arquivo
 from plano import Plano
 from usuario import Usuario
 from gerenciador.modelos.enums.statusarquivo import StatusArquivo
+from reproduzivel import Reproduzivel
 
-class Video(Arquivo):
+class Video(Arquivo, Reproduzivel):
 
     def __init__(self,
                  id: str,
@@ -32,14 +33,23 @@ class Video(Arquivo):
         self._resolucao_altura = resolucao_altura
         self._taxa_quadros = taxa_quadros
 
+    @property
+    def duracao_seg(self) -> int:
+        return self._duracao_seg
+
+    @property
+    def resolucao_altura(self) -> int:
+        return self._resolucao_altura
+
+    @property
+    def taxa_quadros(self) -> int:
+        return self._taxa_quadros
+
     def validar_upload(self, plano: Plano) -> None:
         if self._duracao_seg > plano.duracao_max_video:
             raise DadoInvalidoException(
                 "A duração do vídeo ultrapassa o limite permitido pelo plano."
             )
-
-    def compactar(self) -> int:
-        pass
 
     def reproduzir(self, usuario: Usuario) -> None:
         pass

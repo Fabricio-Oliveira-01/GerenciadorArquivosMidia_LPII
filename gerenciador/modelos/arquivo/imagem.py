@@ -29,10 +29,16 @@ class Imagem(Arquivo):
         self._largura = largura
         self._altura = altura
 
+    @property
+    def largura(self) -> int:
+        return self._largura
+
+    @property
+    def altura(self) -> int:
+        return self._altura
+
     def validar_upload(self, plano: Plano) -> None:
         if self._largura > 8000 or self._altura > 8000:
             raise DadoInvalidoException(
                 "A imagem não pode ultrapassar 8000x8000 pixels."
             )
-    def compactar(self) -> int:
-        pass
