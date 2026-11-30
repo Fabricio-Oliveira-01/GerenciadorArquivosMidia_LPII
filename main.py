@@ -9,6 +9,7 @@ from gerenciador.menu.tela_admin import TelaAdmin
 from gerenciador.menu.tela_login import TelaLogin
 from gerenciador.menu.tela_usuario import TelaUsuario
 
+# 
 
 class Aplicacao(ctk.CTk):
     def __init__(self):
