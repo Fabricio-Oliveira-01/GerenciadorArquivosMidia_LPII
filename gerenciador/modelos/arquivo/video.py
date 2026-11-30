@@ -1,11 +1,10 @@
 from datetime import datetime
 
-from excecoes import DadoInvalidoException
-from arquivo import Arquivo
-from plano import Plano
-from usuario import Usuario
+from gerenciador.excecoes import ArquivoInvalidoException
+from gerenciador.modelos.arquivo.arquivo import Arquivo
+from gerenciador.modelos.plano import Plano
+from gerenciador.modelos.reproduzivel import Reproduzivel
 from gerenciador.modelos.enums.statusarquivo import StatusArquivo
-from reproduzivel import Reproduzivel
 
 class Video(Arquivo, Reproduzivel):
 
@@ -19,37 +18,35 @@ class Video(Arquivo, Reproduzivel):
                  status_previo: StatusArquivo, 
                  data_criacao: datetime,
                  data_exclusao: datetime | None,
-                 compactado: bool,
                  duracao_seg: int,
                  resolucao_altura: int,
-                 taxa_quadros: int):
+                 taxa_quadros: int,
+                 **kwargs):
 
         super().__init__(
             id, nome, caminho_fisico, tamanho_bytes, extensao,
-            status, status_previo, data_criacao, data_exclusao, compactado
+            status, status_previo, data_criacao, data_exclusao, **kwargs
         )
 
         self._duracao_seg = duracao_seg
         self._resolucao_altura = resolucao_altura
         self._taxa_quadros = taxa_quadros
 
+    def _dados_especificos(self) -> dict:
+        return {"duracao_seg": self._duracao_seg, "resolucao_altura": self._resolucao_altura,
+                "taxa_quadros": self._taxa_quadros}
+
+    def validar_upload(self, plano: Plano) -> None:
+        super().validar_upload(plano)   # RN03
+        if self._duracao_seg > plano.duracao_max_video:
+            raise ArquivoInvalidoException(
+                "A duração do vídeo ultrapassa o limite permitido pelo plano."
+            )
+
     @property
     def duracao_seg(self) -> int:
         return self._duracao_seg
 
-    @property
-    def resolucao_altura(self) -> int:
-        return self._resolucao_altura
-
-    @property
-    def taxa_quadros(self) -> int:
-        return self._taxa_quadros
-
-    def validar_upload(self, plano: Plano) -> None:
-        if self._duracao_seg > plano.duracao_max_video:
-            raise DadoInvalidoException(
-                "A duração do vídeo ultrapassa o limite permitido pelo plano."
-            )
-
-    def reproduzir(self, usuario: Usuario) -> None:
-        pass
+    def reproduzir(self, usuario) -> None:
+        self._exigir_disponivel()      # o acesso do usuario e conferido no servico
+        # (video nao guarda contador; so confere se esta disponivel)

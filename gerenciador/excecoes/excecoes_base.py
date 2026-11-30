@@ -25,3 +25,7 @@ class SegurancaException(SistemaException):
 
 class PersistenciaException(SistemaException):
     """Erros relacionados à persistência dos dados."""
+
+
+class CompartilhamentoException(SistemaException):
+    """Erros relacionados aos compartilhamentos."""

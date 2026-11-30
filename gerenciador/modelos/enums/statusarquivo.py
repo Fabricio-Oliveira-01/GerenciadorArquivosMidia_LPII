@@ -6,4 +6,3 @@ class StatusArquivo(Enum):
     ARQUIVADO = 3
     NA_LIXEIRA = 4
     EXCLUIDO = 5
-    REJEITADO = 6

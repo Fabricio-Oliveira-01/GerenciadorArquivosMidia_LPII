@@ -13,17 +13,14 @@ from .excecoes_base import (
 from .excecoes_arquivo import (
     ArquivoNaoEncontradoException,
     NomeDuplicadoException,
-    EspacoInsuficienteException,
     ArquivoInvalidoException,
     ArquivoSomenteLeituraException,
     PrazoRestauracaoExpiradoException,
     ArquivoNaoEstaNaLixeiraException,
-    LimiteVersoesExcedidoException,
     VersaoArquivoNaoEncontradaException,
 )
 
 from .excecoes_pasta import (
-    PastaNaoEncontradaException,
     PastaCiclicaException,
     PastaNaoVaziaException,
     ProfundidadeExcedidaException,

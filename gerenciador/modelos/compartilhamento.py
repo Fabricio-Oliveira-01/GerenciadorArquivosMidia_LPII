@@ -55,7 +55,7 @@ class Compartilhamento:
             raise ArquivoSomenteLeituraException()
         if arquivo.status is not StatusArquivo.ATIVO:
             raise CompartilhamentoInvalidoException("Só arquivos ativos podem ser compartilhados")
-        if ativos_do_proprietario >= plano.limite_compartilhamento:
+        if ativos_do_proprietario >= plano.limite_compartilhamentos:
             raise LimiteCompartilhamentoException()
         dias = VALIDADE_PADRAO_COMPARTILHAMENTO_DIAS if dias_validade is None else dias_validade
         if dias <= 0:
@@ -85,11 +85,11 @@ class Compartilhamento:
         return self._permissao
 
     @property
-    def arquivo_id(self) -> StatusCompartilhamento:
+    def status(self) -> StatusCompartilhamento:
         return self._status
 
     @property
-    def data_epiracao(self) -> datetime:
+    def data_expiracao(self) -> datetime:
         return self._data_expiracao
 
     def aceitar(self, agora: datetime | None = None) -> None:
@@ -101,7 +101,7 @@ class Compartilhamento:
         self._transitar(C.RECUSADO)
 
     def revogar(self) -> None:
-        self._trasitar(C.REVOGADO)
+        self._transitar(C.REVOGADO)
 
     # Confere a data de acesso e marca expirado, se necessario
     def esta_vigente(self, agora: datetime | None = None) -> bool:
@@ -116,10 +116,11 @@ class Compartilhamento:
     def atualizar_permissao(self, nova: Permissao) -> None:
         if self._status not in (C.PENDENTE, C.ATIVO):
             raise CompartilhamentoInvalidoException("Compartilhamento encerrado não pode ser alterado")
+        self._permissao = nova
 
     def _verificar_expiracao(self, agora: datetime | None) -> bool:
         if self._status in (C.PENDENTE, C.ATIVO) and (agora or datetime.now()) >= self._data_expiracao:
-            self.status = C.EXPIRADO
+            self._status = C.EXPIRADO
             return True
         return False
 

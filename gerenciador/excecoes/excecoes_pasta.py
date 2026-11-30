@@ -1,9 +1,6 @@
 
 from .excecoes_base import PastaException
 
-class PastaNaoEncontradaException(PastaException):
-    """Pasta solicitada não foi encontrada."""
-
 class PastaCiclicaException(PastaException):
     """Operação criaria um ciclo na hierarquia de pastas."""
 

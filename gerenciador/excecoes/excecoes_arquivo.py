@@ -5,16 +5,7 @@ class ArquivoNaoEncontradoException(ArquivoException):
     """Arquivo solicitado não foi encontrado."""
 
 class NomeDuplicadoException(DadoInvalidoException):
-    """Já existe um item com esse nome na pastaa"""
-class EspacoInsuficienteException(ArquivoException):
-    def __init__(self, espaco_disponivel: int, tamanho_arquivo: int):
-        self.espaco_disponivel = espaco_disponivel
-        self.tamanho_arquivo = tamanho_arquivo
-
-        super().__init__(
-            f"Espaço insuficiente. Disponível: {espaco_disponivel} bytes. "
-            f"Arquivo: {tamanho_arquivo} bytes."
-        )
+    """Já existe um item com esse nome na pasta."""
 
 
 class ArquivoInvalidoException(DadoInvalidoException):
@@ -41,10 +32,6 @@ class PrazoRestauracaoExpiradoException(ArquivoException):
 
 class ArquivoNaoEstaNaLixeiraException(ArquivoException):
     """Arquivo não está na lixeira."""
-
-
-class LimiteVersoesExcedidoException(ArquivoException):
-    """Limite de versões permitido pelo plano foi excedido."""
 
 
 class VersaoArquivoNaoEncontradaException(ArquivoException):

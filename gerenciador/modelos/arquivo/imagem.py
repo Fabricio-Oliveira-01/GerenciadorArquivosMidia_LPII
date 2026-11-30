@@ -1,8 +1,8 @@
 from datetime import datetime
 
-from excecoes import DadoInvalidoException
-from arquivo import Arquivo
-from plano import Plano
+from gerenciador.excecoes import ArquivoInvalidoException
+from gerenciador.modelos.arquivo.arquivo import Arquivo
+from gerenciador.modelos.plano import Plano
 from gerenciador.modelos.enums.statusarquivo import StatusArquivo
 
 class Imagem(Arquivo):
@@ -17,28 +17,24 @@ class Imagem(Arquivo):
                  status_previo: StatusArquivo, 
                  data_criacao: datetime,
                  data_exclusao: datetime | None,
-                 compactado: bool,
                  largura: int,
-                 altura: int):
+                 altura: int,
+                 **kwargs):
 
         super().__init__(
             id, nome, caminho_fisico, tamanho_bytes, extensao,
-            status, status_previo, data_criacao, data_exclusao, compactado
+            status, status_previo, data_criacao, data_exclusao, **kwargs
         )
 
         self._largura = largura
         self._altura = altura
 
-    @property
-    def largura(self) -> int:
-        return self._largura
-
-    @property
-    def altura(self) -> int:
-        return self._altura
+    def _dados_especificos(self) -> dict:
+        return {"largura": self._largura, "altura": self._altura}
 
     def validar_upload(self, plano: Plano) -> None:
+        super().validar_upload(plano)   # RN03
         if self._largura > 8000 or self._altura > 8000:
-            raise DadoInvalidoException(
+            raise ArquivoInvalidoException(
                 "A imagem não pode ultrapassar 8000x8000 pixels."
             )
