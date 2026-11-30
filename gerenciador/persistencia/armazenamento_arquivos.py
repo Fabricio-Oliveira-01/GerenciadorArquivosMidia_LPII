@@ -67,7 +67,6 @@ class ArmazenamentoArquivos:
         try:
             pasta_usuario.mkdir(parents=True, exist_ok=True)
 
-            # Evita substituir acidentalmente um arquivo existente.
             if destino.exists():
                 raise DadoInvalidoException(
                     "Já existe um arquivo armazenado com esse identificador."
@@ -85,11 +84,6 @@ class ArmazenamentoArquivos:
             ) from erro
 
     def localizar(self, caminho_relativo):
-        """
-        Retorna o caminho absoluto de um arquivo armazenado.
-
-        Impede que caminhos externos à pasta de armazenamento sejam acessados.
-        """
 
         if not isinstance(caminho_relativo, str) or not caminho_relativo.strip():
             raise DadoInvalidoException(
@@ -116,14 +110,12 @@ class ArmazenamentoArquivos:
         return destino
 
     def existe(self, caminho_relativo):
-        """Verifica se o conteúdo físico está armazenado."""
 
         caminho = self.localizar(caminho_relativo)
 
         return caminho.is_file()
 
     def tamanho(self, caminho_relativo):
-        """Retorna o tamanho físico do arquivo em bytes."""
 
         caminho = self.localizar(caminho_relativo)
 
@@ -135,7 +127,6 @@ class ArmazenamentoArquivos:
         return caminho.stat().st_size
 
     def remover(self, caminho_relativo):
-        """Remove o conteúdo físico de um arquivo."""
 
         caminho = self.localizar(caminho_relativo)
 
