@@ -63,8 +63,7 @@ python -m unittest discover testes -v
 * RN 07 -> Cota compartilhada entre usuários de uma organização.
 
 # Diagrama UML
-
-[FALTA COLOCAR O DIAGRAMA AQUI]
+<img width="3916" height="3382" alt="UML_GerenciadorArquivosMidia_LPII" src="https://github.com/user-attachments/assets/9ba2325f-5ad9-4a17-a532-1e706c5e9aed" />
 
 _Como ler o diagrama_
 
@@ -81,7 +80,7 @@ _Como ler o diagrama_
 <img width="275" height="183" alt="uml-class-diagram-relationships" src="https://github.com/user-attachments/assets/c1d7fb25-24c1-434f-8af0-6a0ae3458115" />
 
 Link para acesso no drive: <br>
-[FALTA COLOCAR O LINK DO DIAGRAMA DO DRIVE AQUI]
+[ https://drive.google.com/file/d/1YlaDWqCxV2_B05aXqWkA6hWqs7HN0Gr7/view?usp=drive_link ]
 
 # Estudos de Caso - Mapeamento de Riscos
 * Situação -> Problema -> Impacto -> Mitigação -> Classes envolvidas.
